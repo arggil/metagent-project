@@ -48,7 +48,8 @@ metagent-project/
 │   ├── .gitignore
 │   └── package.json              # Dependencies (@opencode-ai/plugin)
 ├── scripts/
-│   └── setup.sh                  # Installation script
+│   ├── install-global.sh          # Global installation script
+│   └── setup.sh                  # Project-local installation script
 ├── .gitignore
 ├── .ignore
 ├── AGENTS.md                     # Project agents documentation
@@ -57,6 +58,64 @@ metagent-project/
 ├── opencode.json                 # OpenCode configuration
 └── README.md
 ```
+
+## Global Installation
+
+Metagent can be installed globally so that the `@metagent` agent and the `scaffold-logic` skill are available in **any** OpenCode project on your machine, without needing to clone the repository each time.
+
+### What gets installed
+
+| Component | Source | Destination |
+|-----------|--------|-------------|
+| `@metagent` agent | `.opencode/agents/metagent.md` | `~/.config/opencode/agents/metagent.md` |
+| `scaffold-logic` skill | `.opencode/skills/scaffold-logic/SKILL.md` | `~/.config/opencode/skills/scaffold-logic/SKILL.md` |
+
+OpenCode discovers agents and skills from both project-local (`.opencode/`) and global (`~/.config/opencode/`) directories. Global installation makes Metagent available everywhere.
+
+### Install globally
+
+```bash
+git clone https://github.com/arggil/metagent-project.git
+cd metagent-project
+chmod +x scripts/install-global.sh
+./scripts/install-global.sh
+```
+
+This script:
+1. Creates `~/.config/opencode/agents/` and `~/.config/opencode/skills/` if they don't exist
+2. Copies `metagent.md` to `~/.config/opencode/agents/`
+3. Copies `SKILL.md` to `~/.config/opencode/skills/scaffold-logic/`
+
+### Configure the model
+
+After global installation, edit the agent file to set your preferred LLM model:
+
+```bash
+# Open the global agent file
+nano ~/.config/opencode/agents/metagent.md
+```
+
+Change the `model` line from the placeholder to your chosen model:
+
+```yaml
+model: anthropic/claude-sonnet-4-20250514   # or openai/gpt-4o, opencode/gpt-4o, etc.
+```
+
+### Uninstall globally
+
+```bash
+rm ~/.config/opencode/agents/metagent.md
+rm -r ~/.config/opencode/skills/scaffold-logic
+```
+
+### Project-local vs Global
+
+| Scope | Path | Availability |
+|-------|------|-------------|
+| **Global** | `~/.config/opencode/agents/` | Available in all projects |
+| **Project-local** | `.opencode/agents/` | Available only in that project |
+
+Project-local agents take precedence over global ones with the same name.
 
 ## Prerequisites
 
