@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "metagent": {
+      "mode": "primary",
+      "model": "<provider/model>",
+      "temperature": 0.4,
+      "permission": {
+        "bash": "allow",
+        "edit": "allow"
+      }
+    }
+  }
+}
